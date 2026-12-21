@@ -88,6 +88,7 @@ services:
       - LOCALAGI_MULTIMODAL_MODEL=${MULTIMODAL_MODEL:-moondream2-20250414}
       - LOCALAGI_LLM_API_URL=http://localai:8080
       #- LOCALAGI_LLM_API_KEY=sk-1234567890
+      - CONTEXT_DEV_API_KEY=${CONTEXT_DEV_API_KEY:-}
       - LOCALAGI_STATE_DIR=/pool
       # Knowledge base (collections) with PostgreSQL by default
       - VECTOR_ENGINE=postgres
