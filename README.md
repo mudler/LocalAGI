@@ -246,6 +246,13 @@ LocalAGI supports environment configurations. Note that these environment variab
 | `LOCALAGI_ENABLE_CONVERSATIONS_LOGGING` | Toggle conversation logs |
 | `LOCALAGI_API_KEYS` | A comma separated list of api keys used for authentication |
 | `LOCALAGI_CUSTOM_ACTIONS_DIR` | Directory containing custom Go action files to be automatically loaded |
+| `CONTEXT_DEV_API_KEY` | Optional API key for the Context.dev search provider |
+
+The `search` action defaults to DuckDuckGo. To use Context.dev, set its `provider` configuration to `context` and supply `CONTEXT_DEV_API_KEY` in the server/container environment. Queries are sent to Context.dev and incur API usage; results use query-relevant Highlights when available. Server environment credentials are also available to configured custom Go code and stdio MCP subprocesses, so only enable trusted extensions.
+
+Setting this key lets every caller allowed to execute actions use the shared Context search quota, including through the Actions Playground regardless of saved agent settings. First protect the server with `LOCALAGI_API_KEYS` and network controls; with Compose, add that variable to `localagi.environment`. Remove the Context key and restart LocalAGI to withdraw this access; selecting DuckDuckGo for an agent does not withdraw it.
+
+Older servers without provider selection ignore `provider` and send searches to DuckDuckGo. During a downgrade or mixed-version rollout, stop Context-configured searches until all serving instances support this provider, or explicitly switch those searches to DuckDuckGo.
 
 For the built-in knowledge base, optional env (defaults use `LOCALAGI_STATE_DIR`): `COLLECTION_DB_PATH`, `FILE_ASSETS`, `VECTOR_ENGINE` (e.g. `chromem`, `postgres`), `EMBEDDING_MODEL`, `DATABASE_URL` (when `VECTOR_ENGINE=postgres`).
 
@@ -1149,6 +1156,7 @@ LocalAGI supports environment configurations. Note that these environment variab
 | `LOCALAGI_ENABLE_CONVERSATIONS_LOGGING` | Toggle conversation logs |
 | `LOCALAGI_API_KEYS` | A comma separated list of api keys used for authentication |
 | `LOCALAGI_CUSTOM_ACTIONS_DIR` | Directory containing custom Go action files to be automatically loaded |
+| `CONTEXT_DEV_API_KEY` | Optional API key for the Context.dev search provider |
 </details>
 
 #### Per-agent knowledge models
