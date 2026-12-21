@@ -246,6 +246,9 @@ LocalAGI supports environment configurations. Note that these environment variab
 | `LOCALAGI_ENABLE_CONVERSATIONS_LOGGING` | Toggle conversation logs |
 | `LOCALAGI_API_KEYS` | A comma separated list of api keys used for authentication |
 | `LOCALAGI_CUSTOM_ACTIONS_DIR` | Directory containing custom Go action files to be automatically loaded |
+| `CONTEXT_DEV_API_KEY` | Optional API key for the Context.dev search provider |
+
+The `search` action defaults to DuckDuckGo. To use Context.dev, set its `provider` configuration to `context` and supply `CONTEXT_DEV_API_KEY` in the server/container environment. Queries are sent to Context.dev and incur API usage; results use query-relevant Highlights when available. Server environment credentials are also available to configured custom Go code and stdio MCP subprocesses, so only enable trusted extensions.
 
 For the built-in knowledge base, optional env (defaults use `LOCALAGI_STATE_DIR`): `COLLECTION_DB_PATH`, `FILE_ASSETS`, `VECTOR_ENGINE` (e.g. `chromem`, `postgres`), `EMBEDDING_MODEL`, `DATABASE_URL` (when `VECTOR_ENGINE=postgres`).
 
@@ -1149,6 +1152,7 @@ LocalAGI supports environment configurations. Note that these environment variab
 | `LOCALAGI_ENABLE_CONVERSATIONS_LOGGING` | Toggle conversation logs |
 | `LOCALAGI_API_KEYS` | A comma separated list of api keys used for authentication |
 | `LOCALAGI_CUSTOM_ACTIONS_DIR` | Directory containing custom Go action files to be automatically loaded |
+| `CONTEXT_DEV_API_KEY` | Optional API key for the Context.dev search provider |
 </details>
 
 #### Per-agent knowledge models

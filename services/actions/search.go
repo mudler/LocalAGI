@@ -30,10 +30,13 @@ func NewSearch(config map[string]string) *SearchAction {
 	}
 
 	slog.Info("Search action with results: ", "results", intResult)
-	return &SearchAction{results: intResult}
+	return &SearchAction{results: intResult, provider: config["provider"]}
 }
 
-type SearchAction struct{ results int }
+type SearchAction struct {
+	results  int
+	provider string
+}
 
 func (a *SearchAction) Run(ctx context.Context, sharedState *types.AgentSharedState, params types.ActionParams) (types.ActionResult, error) {
 	result := struct {
@@ -44,6 +47,12 @@ func (a *SearchAction) Run(ctx context.Context, sharedState *types.AgentSharedSt
 		fmt.Printf("error: %v", err)
 
 		return types.ActionResult{}, err
+	}
+	if a.provider == "context" {
+		return a.runContext(ctx, result.Query)
+	}
+	if a.provider != "" && a.provider != "duckduckgo" {
+		return types.ActionResult{}, fmt.Errorf("unknown search provider")
 	}
 	ddg, err := duckduckgo.New(a.results, "LocalAGI")
 	if err != nil {
@@ -103,6 +112,14 @@ func SearchConfigMeta() []config.Field {
 			Max:          100,
 			Step:         1,
 			HelpText:     "Number of search results to return",
+		},
+		{
+			Name:         "provider",
+			Label:        "Search Provider",
+			Type:         config.FieldTypeSelect,
+			DefaultValue: "duckduckgo",
+			Options:      []config.FieldOption{{Value: "duckduckgo", Label: "DuckDuckGo"}, {Value: "context", Label: "Context.dev"}},
+			HelpText:     "Context.dev requires CONTEXT_DEV_API_KEY in the server environment",
 		},
 	}
 }
