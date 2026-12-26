@@ -1,3 +1,8 @@
+# Project has been archived
+
+You can use LocalAI ( https://github.com/mudler/LocalAI )  now that has incorporated LocalAGI functionalities. 
+
+
 <p align="center">
   <img src="./webui/react-ui/public/logo_1.png" alt="LocalAGI Logo" width="220"/>
 </p>
